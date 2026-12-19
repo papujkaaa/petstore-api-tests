@@ -45,7 +45,7 @@ def test_post_missing_required_fields(base_url, missing_field):
             assert requests.delete(f"{base_url}/pet/{pet_id}",
                                    timeout=5).status_code == 200
 
-@pytest.mark.xfail(reason="BUG-2: сервер отдаёт 200 вместо 400 по спеке")
+@pytest.mark.xfail(reason="BUG-2: сервер отдаёт 200 вместо 400/422 по спеке")
 def test_post_status_outside_enum(base_url):
     pet_id = random.randint(10**8, 10**9)
     post_resp = None
@@ -56,7 +56,7 @@ def test_post_status_outside_enum(base_url):
                                         "photoUrls": ["url"],
                                         "status": "zombie"},
                                   timeout=5)
-        assert post_resp.status_code == 400
+        assert post_resp.status_code in (400, 422)
     finally:
         if post_resp is not None and post_resp.status_code == 200:
             assert requests.delete(f"{base_url}/pet/{pet_id}",
