@@ -31,22 +31,22 @@
     python -c "import requests; r=requests.post('http://localhost:8080/api/v3/pet', json={'id': 123456790, 'name': 'koshak', 'status': 'sold' }, timeout=5); print(r.status_code); print(r.text)"   
    ```
 Ответ на первый шаг
-1) ```response
-    200
-    {"id":123456789,"photoUrls":["url"],"tags":[],"status":"sold"}
-   ```
-Ответ на второй шаг
-2) ```response
-    200
-    {"id":123456790,"name":"koshak","photoUrls":[],"tags":[],"status":"sold"}
-   ```
+```response
+200
+{"id":123456789,"photoUrls":["url"],"tags":[],"status":"sold"}
+```
+**Ответ на второй шаг**
+```response
+200
+{"id":123456790,"name":"koshak","photoUrls":[],"tags":[],"status":"sold"}
+```
 Уборка:
-1) ```powershell
-    curl.exe -sL -X DELETE "http://localhost:8080/api/v3/pet/123456789" 
-   ```
-2) ```powershell
-    curl.exe -sL -X DELETE "http://localhost:8080/api/v3/pet/123456790" 
-   ```
+```powershell
+curl.exe -sL -X DELETE "http://localhost:8080/api/v3/pet/123456789" 
+```
+```powershell
+curl.exe -sL -X DELETE "http://localhost:8080/api/v3/pet/123456790" 
+```
 Вывод в pytest
 ```pytest_response
 >           assert post_resp.status_code in (400, 422)
