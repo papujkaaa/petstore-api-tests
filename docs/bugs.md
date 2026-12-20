@@ -118,6 +118,7 @@ python -c "import requests; r=requests.post('http://localhost:8080/api/v3/pet', 
 {"code":500,"message":"There was an error processing your request. It has been logged (ID: 88675591b10e9569)"}
 ```
 Питомец не создан, уборка не нужна
+
 Вывод в pytest
 ```pytest_response
 >           assert resp.status_code == 200
