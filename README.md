@@ -1,14 +1,41 @@
-# Тесты PetstoreAPI
+# Petstore API Tests
 
-5 позитивных тестов:
-1) поиск по статусу
-2) создание питомца с валидной информацией
-3) поиск питомца по ID
-4) поиск существующего питомца из списка
-5) удаление питомца
+Автотесты для локального Swagger Petstore V3 (Docker): позитивные и негативные сценарии, написанные по OpenAPI-спеке (`/api/v3/openapi.json`)
+
+## Структура
+
+- `test_pets.py` - позитивные тесты (7)
+- `test_pets_negative.py` - негативные тесты: 8 функций, 12 прогонов, 3 подтверждённых дефекта помечены `xfail`
+- `docs/bugs.md` - баг-репорты
+- `docs/setup.sql`, `docs/queries.sql`, `docs/queries_output.sql` - практика SQL
+- `docker-compose.yml` - окружение: petstore + PostgreSQL
+
+## Требования:
+
+- Docker Desktop (Compose V2)
+- Python 3.10+
 
 ## Как запустить:
 
-1. `docker run -d --name petstore -p 8080:8080 swaggerapi/petstore3`
-2. `python -m venv .venv && pip install pytest requests`
-3. `pytest -v`
+```powershell
+python -m venv .venv 
+.venv\Scripts\activate
+pip install -r requirements.txt
+docker compose up -d
+python -m pytest test_pets.py -v
+python -m pytest test_pets_negative.py -v
+```
+
+## Результаты:
+
+1. `test_pets.py` - 7/7 passed
+2. `test_pets_negative.py` - 8 passed, 4 xfailed (12 всего)
+
+## Известные баги
+
+Три бага контракта API зафиксированы в [docs/bugs.md](docs/bugs.md):
+- **BUG-1 (Medium)** - принимает запрос без обязательных по спеке полей: возврат 200 вместо 400/422
+- **BUG-2 (Medium)** - принимает запрос с `status` вне enum: возврат 200 вместо 400/422
+- **BUG-3 (High)** - принимает запрос без `id`, internal server error: возврат 500 вместо 200
+
+Все 3 теста помечены `@pytest.mark.xfail` и будут переходить в `xpass` после исправления
