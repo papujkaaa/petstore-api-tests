@@ -94,7 +94,7 @@ E            +  where 200 = <Response [200]>.status_code
 # BUG-3: сервер отдаёт 500 вместо 200 по спеке
 
 - **Environment:** Windows 10, Docker-image: swaggerapi/petstore3:latest, image id: 97e5aa178dd4, способ запуска: Docker Desktop, URL: http://localhost:8080/api/v3, дата прогона 20.12.2026
-- **Severity:** High - по умолчанию, internal server error
+- **Severity:** High - internal server error, по критерию 5XX = high даже при наличии обходного пути
 - **Preconditions:** контейнер запущен, тестовая среда чистая
 - **Steps to reproduce:**
   1. отправить POST /pet без ID

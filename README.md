@@ -7,7 +7,7 @@
 - `test_pets.py` - позитивные тесты (7)
 - `test_pets_negative.py` - негативные тесты: 8 функций, 12 прогонов, 3 подтверждённых дефекта помечены `xfail`
 - `docs/bugs.md` - баг-репорты
-- `docs/setup.sql`, `docs/queries.sql`, `docs/queries_output.sql` - практика SQL
+- `docs/setup.sql`, `docs/queries.sql`, `docs/queries_output.txt` - практика SQL
 - `docker-compose.yml` - окружение: petstore + PostgreSQL
 
 ## Требования:
@@ -21,9 +21,11 @@
 python -m venv .venv 
 .venv\Scripts\activate
 pip install -r requirements.txt
+playwright install chromium
 docker compose up -d
 python -m pytest test_pets.py -v
 python -m pytest test_pets_negative.py -v
+python -m pytest test_ui_smoke.py -v
 ```
 
 ## Результаты:
