@@ -23,7 +23,7 @@ def test_create_pet_with_valid_data(base_url):
                                  timeout=5)
     assert create_resp.status_code == 200
     pet = create_resp.json()
-    assert (pet["id"], pet["name"], pet["status"]) == (random_id, "patrick", "available")
+    assert (pet["id"], pet["name"], pet["status"], pet["photoUrls"]) == (random_id, "patrick", "available", ["url"])
     delete_resp = requests.delete(f"{base_url}/pet/{random_id}", timeout=5)
     assert delete_resp.status_code == 200
     get_resp = requests.get(f"{base_url}/pet/{random_id}", timeout=5)
@@ -41,7 +41,7 @@ def test_get_pet_by_id(base_url):
     get_resp = requests.get(f"{base_url}/pet/{random_id}", timeout=5)
     assert get_resp.status_code == 200
     pet = get_resp.json()
-    assert (pet["id"], pet["name"], pet["status"]) == (random_id, "koshak", "available")
+    assert (pet["id"], pet["name"], pet["status"], pet["photoUrls"]) == (random_id, "koshak", "available", ["url"])
     delete_resp = requests.delete(f"{base_url}/pet/{random_id}", timeout=5)
     assert delete_resp.status_code == 200
     assert requests.get(f"{base_url}/pet/{random_id}", timeout=5).status_code == 404
@@ -52,10 +52,14 @@ def test_get_existing_pet_from_list(base_url):
                             timeout=5)
     assert get_resp.status_code == 200
     pets = get_resp.json()
-    pet_id = pets[0]["id"]
+    assert pets
+    listed_pet = pets[0]
+    pet_id = listed_pet["id"]
     pet_resp = requests.get(f"{base_url}/pet/{pet_id}", timeout=5)
     assert pet_resp.status_code == 200
-    assert pet_resp.json()["id"] == pet_id
+    pet = pet_resp.json()
+    assert ((pet["id"], pet["name"], pet["photoUrls"], pet["status"]) ==
+            (pet_id, listed_pet["name"], listed_pet["photoUrls"], listed_pet["status"]))
 
 def test_delete_pet_removes_it(base_url):
     random_id = random.randint(10**8, 10**9)
